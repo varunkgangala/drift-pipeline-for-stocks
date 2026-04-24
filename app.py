@@ -1,5 +1,4 @@
 import streamlit as st
-import mlflow
 import matplotlib.pyplot as plt
 from src.fetch_data import fetch_stock
 from src.feature_engineering import create_features
@@ -28,11 +27,6 @@ for symbol in symbols:
     result_vol=detect_drift(ref,curr,"volatility")
     results.append((symbol,result_ret,result_vol,ref,curr,data))
 
-    mlflow.set_experiment("quant_drift_streamlit")
-    with mlflow.start_run():
-        mlflow.log_param("symbol",symbol)
-        mlflow.log_metric("p_value_returns",result_ret["p_value"])
-        mlflow.log_metric("p_value_volatility",result_vol["p_value"])
 
 st.subheader("Drift Summary")
 
